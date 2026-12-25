@@ -49,13 +49,19 @@ def audit(text):
     problems = []
     if not (1 <= len(text) <= LIMIT):
         problems.append(f"length {len(text)} outside 1..{LIMIT}")
-    if "\n" in text or text != text.strip():
+    if any(mark in text for mark in ("\n", "\r", "\t")) or text != text.strip():
         problems.append("must be exactly one clean line")
+    if "  " in text:
+        problems.append("single spaces only, as spoken")
+    if not text.endswith("."):
+        problems.append("must land on a full stop")
     if not text.startswith("Sorry I'm late"):
         problems.append("must open as an excuse blurted at a desk")
     for beat in ("on time", "formal objection", "won the appeal"):
         if beat not in text:
             problems.append(f"missing beat: {beat}")
+    if text.count("on time") != 2:
+        problems.append("both train and shoes must be acquitted")
     lowered = text.lower()
     for stock in STOCK:
         if stock in lowered:
